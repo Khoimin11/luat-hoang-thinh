@@ -1,6 +1,6 @@
 {{-- Section: SidebarServices --}}
 <section class="sidebar-panel" aria-labelledby="sidebar-services-title">
-  <h2 id="sidebar-services-title" class="sidebar-heading">Dịch vụ luật</h2>
+  <h2 id="sidebar-services-title" class="sidebar-heading">{{ __('ui.legal_services') }}</h2>
   <ul class="sidebar-services">
     @foreach ($practiceAreas as $service)
       <li>

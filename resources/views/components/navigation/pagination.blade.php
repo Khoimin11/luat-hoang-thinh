@@ -32,11 +32,11 @@
 @endphp
 
 @if ($lastPage > 1)
-  <nav {{ $attributes->class(['pagination']) }} aria-label="Phân trang bài viết">
+  <nav {{ $attributes->class(['pagination']) }} aria-label="{{ __('ui.pagination') }}">
     @if ($currentPage > 1 && !empty($pageUrls[$currentPage - 1]))
-      <a class="pagination-item pagination-arrow" href="{{ $pageUrls[$currentPage - 1] }}" rel="prev" aria-label="Trang trước">‹</a>
+      <a class="pagination-item pagination-arrow" href="{{ $pageUrls[$currentPage - 1] }}" rel="prev" aria-label="{{ __('ui.previous_page') }}">‹</a>
     @else
-      <button class="pagination-item pagination-arrow" type="button" disabled aria-label="Trang trước">‹</button>
+      <button class="pagination-item pagination-arrow" type="button" disabled aria-label="{{ __('ui.previous_page') }}">‹</button>
     @endif
 
     @foreach (['desktop' => $items, 'mobile' => $mobileItems] as $variant => $pages)
@@ -45,20 +45,20 @@
       @if ($page === null)
         <span class="pagination-item pagination-ellipsis" aria-hidden="true">...</span>
       @elseif ($page === $currentPage)
-        <span class="pagination-item is-current" aria-current="page" aria-label="Trang {{ $page }}">{{ $page }}</span>
+        <span class="pagination-item is-current" aria-current="page" aria-label="{{ __('ui.page_number', ['number' => $page]) }}">{{ $page }}</span>
       @elseif (!empty($pageUrls[$page]))
-        <a class="pagination-item" href="{{ $pageUrls[$page] }}" aria-label="Trang {{ $page }}">{{ $page }}</a>
+        <a class="pagination-item" href="{{ $pageUrls[$page] }}" aria-label="{{ __('ui.page_number', ['number' => $page]) }}">{{ $page }}</a>
       @else
-        <button class="pagination-item" type="button" disabled aria-label="Trang {{ $page }}">{{ $page }}</button>
+        <button class="pagination-item" type="button" disabled aria-label="{{ __('ui.page_number', ['number' => $page]) }}">{{ $page }}</button>
       @endif
       @endforeach
       </span>
     @endforeach
 
     @if ($currentPage < $lastPage && !empty($pageUrls[$currentPage + 1]))
-      <a class="pagination-item pagination-arrow" href="{{ $pageUrls[$currentPage + 1] }}" rel="next" aria-label="Trang sau">›</a>
+      <a class="pagination-item pagination-arrow" href="{{ $pageUrls[$currentPage + 1] }}" rel="next" aria-label="{{ __('ui.next_page') }}">›</a>
     @else
-      <button class="pagination-item pagination-arrow pagination-next" type="button" disabled aria-label="Trang sau">›</button>
+      <button class="pagination-item pagination-arrow pagination-next" type="button" disabled aria-label="{{ __('ui.next_page') }}">›</button>
     @endif
   </nav>
 @endif

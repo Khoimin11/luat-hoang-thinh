@@ -1,6 +1,6 @@
 {{-- Section: SidebarLatestPosts --}}
 <section class="sidebar-panel" aria-labelledby="sidebar-latest-title">
-  <h2 id="sidebar-latest-title" class="sidebar-heading">Bài viết mới nhất</h2>
+  <h2 id="sidebar-latest-title" class="sidebar-heading">{{ __('ui.latest_posts') }}</h2>
   <div class="sidebar-latest-posts">
     @forelse ($posts ?? [] as $post)
       <article class="sidebar-post">
@@ -13,7 +13,7 @@
         </div>
       </article>
     @empty
-      <p>Bài viết đang được cập nhật.</p>
+      <p>{{ __('ui.no_posts') }}</p>
     @endforelse
   </div>
 </section>

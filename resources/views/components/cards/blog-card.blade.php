@@ -28,9 +28,9 @@
         </span>
       @endif
       @if ($href)
-        <span class="blog-card-detail">Xem chi tiết <span aria-hidden="true"></span><img src="{{ asset('assets/icons/Vector.svg') }}" alt="" width="8" height="15" loading="lazy"></span>
+        <span class="blog-card-detail">{{ __('ui.view_details') }} <span aria-hidden="true"></span><img src="{{ asset('assets/icons/Vector.svg') }}" alt="" width="8" height="15" loading="lazy"></span>
       @else
-        <button class="blog-card-detail" type="button" aria-disabled="true">Xem chi tiết <span aria-hidden="true"></span><img src="{{ asset('assets/icons/Vector.svg') }}" alt="" width="8" height="15" loading="lazy"></button>
+        <button class="blog-card-detail" type="button" aria-disabled="true">{{ __('ui.view_details') }} <span aria-hidden="true"></span><img src="{{ asset('assets/icons/Vector.svg') }}" alt="" width="8" height="15" loading="lazy"></button>
       @endif
     </div>
   </div>

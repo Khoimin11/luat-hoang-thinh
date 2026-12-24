@@ -1,6 +1,6 @@
 @props([
   'href' => null,
-  'label' => 'Xem thêm',
+  'label' => __('ui.view_more'),
 ])
 
 @if ($href)
