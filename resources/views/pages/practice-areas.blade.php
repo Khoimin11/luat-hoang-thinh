@@ -1,18 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'Lĩnh vực hoạt động')
+@section('title', __('ui.practice_areas'))
 
 @section('content')
   {{-- Section: PageHero --}}
   <x-heroes.hero-page-1
     class="practice-areas-hero"
-    title="Lĩnh vực hoạt động"
+    :title="__('ui.practice_areas')"
     :image="asset('assets/images/hero-img-practice-areas.png')"
   />
 
   {{-- Section: PracticeAreas --}}
-  <section class="practice-areas-section" aria-label="Các lĩnh vực tư vấn và dịch vụ pháp lý">
-    <p class="practice-areas-intro">Khám phá {{ $practiceAreas->count() }} lĩnh vực tư vấn và dịch vụ pháp lý của Hoàng Thịnh Luật dành cho cá nhân và doanh nghiệp.</p>
+  <section class="practice-areas-section" aria-label="{{ __('ui.practice_list_label') }}">
+    <p class="practice-areas-intro">{{ __('ui.practice_list_intro', ['count' => $practiceAreas->count()]) }}</p>
     <div class="practice-areas-grid">
       @forelse ($practiceAreas as $area)
         <x-cards.practice-area-card
@@ -23,7 +23,7 @@
           :description="$area->description"
         />
       @empty
-        <p>Thông tin lĩnh vực đang được cập nhật.</p>
+        <p>{{ __('ui.practice_empty') }}</p>
       @endforelse
     </div>
   </section>

@@ -24,20 +24,20 @@ class PostController extends Controller
         $practiceAreas = collect();
         $newsCategories = collect();
 
-        $breadcrumbs = [['label' => 'Trang chủ', 'url' => localized_route('home')]];
+        $breadcrumbs = [['label' => __('ui.home'), 'url' => localized_route('home')]];
         if ($isPractice) {
             $area = $post->practiceArea;
             $practiceAreas = PracticeArea::where('lang', app()->getLocale())->where('is_active', true)
                 ->whereHas('group', fn ($query) => $query->where('is_active', true))
                 ->orderBy('sort_order')->orderBy('id')->get();
-            $breadcrumbs[] = ['label' => 'Lĩnh vực hoạt động', 'url' => localized_route('practice-areas')];
+            $breadcrumbs[] = ['label' => __('ui.practice_areas'), 'url' => localized_route('practice-areas')];
             $breadcrumbs[] = ['label' => $area->menu_label ?: $area->name, 'url' => localized_route('practice-areas.show', ['slug' => $area->slug])];
             $parentColumn = 'practice_area_id';
             $listUrl = localized_route('practice-areas.show', ['slug' => $area->slug]);
         } else {
             $newsCategories = NewsCategory::where('lang', app()->getLocale())->where('is_active', true)
                 ->orderBy('sort_order')->orderBy('id')->get();
-            $breadcrumbs[] = ['label' => 'Kiến thức pháp lý', 'url' => localized_route('news')];
+            $breadcrumbs[] = ['label' => __('ui.legal_knowledge'), 'url' => localized_route('news')];
             $breadcrumbs[] = ['label' => $post->category->name, 'url' => localized_route('news.category', ['slug' => $post->category->slug])];
             $parentColumn = 'news_category_id';
             $listUrl = localized_route('news.category', ['slug' => $post->category->slug]);

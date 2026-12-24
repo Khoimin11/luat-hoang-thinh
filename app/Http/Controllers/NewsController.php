@@ -24,8 +24,8 @@ class NewsController extends Controller
             ->whereNotNull('news_category_id')
             ->latest('published_at')->orderByDesc('id')->take(5)->get();
         $breadcrumbs = [
-            ['label' => 'Trang chủ', 'url' => localized_route('home')],
-            ['label' => 'Kiến thức pháp lý', 'url' => $category ? localized_route('news') : null],
+            ['label' => __('ui.home'), 'url' => localized_route('home')],
+            ['label' => __('ui.legal_knowledge'), 'url' => $category ? localized_route('news') : null],
         ];
         if ($category) {
             $breadcrumbs[] = ['label' => $category->name];

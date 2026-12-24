@@ -9,8 +9,8 @@
     heading-id="practice-area-title"
     :image="asset($area->hero_image ?: 'assets/images/hero-img-practice-area-detail.png')"
     :breadcrumbs="[
-      ['label' => 'Trang chủ', 'url' => localized_route('home')],
-      ['label' => 'Lĩnh vực hoạt động', 'url' => localized_route('practice-areas')],
+      ['label' => __('ui.home'), 'url' => localized_route('home')],
+      ['label' => __('ui.practice_areas'), 'url' => localized_route('practice-areas')],
       ['label' => $area->menu_label ?: $area->name],
     ]"
   />
@@ -19,7 +19,7 @@
   <section class="practice-detail practice-detail-layout" aria-labelledby="practice-posts-title">
     {{-- Section: Articles --}}
     <div class="practice-detail-main">
-      <h2 id="practice-posts-title" class="practice-detail-heading">Bài viết</h2>
+      <h2 id="practice-posts-title" class="practice-detail-heading">{{ __('ui.posts') }}</h2>
       <div class="practice-detail-posts">
         @forelse ($posts as $post)
           <x-cards.blog-card
@@ -31,7 +31,7 @@
             :href="localized_route('post-detail', ['slug' => $post->slug])"
           />
         @empty
-          <p>Bài viết đang được cập nhật.</p>
+          <p>{{ __('ui.no_posts') }}</p>
         @endforelse
       </div>
 
@@ -44,7 +44,7 @@
     </div>
 
     {{-- Section: Sidebar --}}
-    <aside class="practice-detail-sidebar" aria-label="Dịch vụ và bài viết liên quan">
+    <aside class="practice-detail-sidebar" aria-label="{{ __('ui.services_related_posts') }}">
       @include('partials.sidebar.services')
       @include('partials.sidebar.latest-posts', ['posts' => $latestPosts])
       @include('partials.sidebar.consultation')

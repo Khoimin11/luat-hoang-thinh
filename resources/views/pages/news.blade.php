@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', $category?->name ?? 'Kiến thức pháp lý')
+@section('title', $category?->name ?? __('ui.legal_knowledge'))
 
 @section('content')
   {{-- Section: Hero --}}
   <x-heroes.hero-page-1
     class="news-hero"
-    :title="$category?->name ?? 'Kiến thức pháp lý'"
+    :title="$category?->name ?? __('ui.legal_knowledge')"
     heading-id="news-title"
     :image="asset('assets/images/hero-img-news.png')"
     :breadcrumbs="$breadcrumbs"
@@ -17,7 +17,7 @@
     <div class="practice-detail-layout">
       {{-- Section: Articles --}}
       <div class="practice-detail-main">
-        <h2 id="news-posts-title" class="practice-detail-heading">Bài viết</h2>
+        <h2 id="news-posts-title" class="practice-detail-heading">{{ __('ui.posts') }}</h2>
         <div class="practice-detail-posts">
           @forelse ($posts as $post)
             <x-cards.blog-card
@@ -29,7 +29,7 @@
               :href="localized_route('post-detail', ['slug' => $post->slug])"
             />
           @empty
-            <p>Bài viết đang được cập nhật.</p>
+            <p>{{ __('ui.no_posts') }}</p>
           @endforelse
         </div>
 
@@ -42,7 +42,7 @@
       </div>
 
       {{-- Section: Sidebar --}}
-      <aside class="practice-detail-sidebar" aria-label="Danh mục và bài viết liên quan">
+      <aside class="practice-detail-sidebar" aria-label="{{ __('ui.categories_related_posts') }}">
         @include('partials.sidebar.categories')
         @include('partials.sidebar.latest-posts', ['posts' => $latestPosts])
         @include('partials.sidebar.consultation')

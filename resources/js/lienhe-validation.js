@@ -6,8 +6,8 @@ export function validateLienHe(values) {
     errors.name = 'Vui lòng nhập họ và tên hợp lệ';
   }
 
-  if (!/^\+?[0-9]{9,15}$/.test(values.phone ?? '')) {
-    errors.phone = 'Số điện thoại phải gồm 9–15 chữ số, có thể bắt đầu bằng dấu +';
+  if (!/^0[0-9]{9}$/.test(values.phone ?? '')) {
+    errors.phone = 'Số điện thoại phải gồm 10 chữ số, bắt đầu bằng số 0';
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email ?? '')) {

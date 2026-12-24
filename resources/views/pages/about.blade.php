@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Giới thiệu')
+@section('title', __('ui.about'))
 
 @section('content')
   <x-heroes.hero-page-1
     class="about-hero"
-    title="Giới thiệu"
+    :title="__('ui.about')"
     heading-id="about-title"
     :image="asset($about->hero_image)"
   />
@@ -13,7 +13,7 @@
   <section class="about-intro-section" aria-labelledby="intro-title">
     <div class="about-intro">
       <div class="about-intro-copy">
-        <p class="about-eyebrow"><span>Giới thiệu</span></p>
+        <p class="about-eyebrow"><span>{{ __('ui.about') }}</span></p>
         <h2 id="intro-title" class="about-heading">{{ $about->intro_title }} <img class="about-intro-icon" src="{{ asset('assets/icons/2970777 1.svg') }}" alt="" width="32" height="32"></h2>
         <div class="about-prose">
           <h3 class="about-intro-lead">{{ $about->intro_subtitle }}</h3>
@@ -22,9 +22,9 @@
           @endforeach
         </div>
         <div class="about-gallery">
-          <img src="{{ asset('assets/images/about-client-meeting.png') }}" alt="Buổi làm việc và trao đổi hồ sơ pháp lý" loading="lazy" width="1280" height="720">
-          <img src="{{ asset('assets/images/about-lawyer-at-desk.png') }}" alt="Luật sư làm việc tại văn phòng" loading="lazy" width="1280" height="720">
-          <img src="{{ asset('assets/images/about-office-consultation.png') }}" alt="Trao đổi và tư vấn tại văn phòng Hoàng Thịnh Luật" loading="lazy" width="1536" height="1024">
+          <img src="{{ asset('assets/images/about-client-meeting.png') }}" alt="{{ __('ui.about_gallery_alt_1') }}" loading="lazy" width="1280" height="720">
+          <img src="{{ asset('assets/images/about-lawyer-at-desk.png') }}" alt="{{ __('ui.about_gallery_alt_2') }}" loading="lazy" width="1280" height="720">
+          <img src="{{ asset('assets/images/about-office-consultation.png') }}" alt="{{ __('ui.about_gallery_alt_3') }}" loading="lazy" width="1536" height="1024">
         </div>
       </div>
       <figure class="about-director">
@@ -43,7 +43,7 @@
         <div class="about-mission-portrait"><img src="{{ asset($about->mission_image) }}" alt="" loading="lazy" width="277" height="309"></div>
         <div class="about-mission-content">
           <div class="about-mission-title">
-            <p class="about-eyebrow">Định hướng phát triển</p>
+            <p class="about-eyebrow">{{ __('ui.development_direction') }}</p>
             <h2 id="values-title" class="about-heading">{{ $about->mission_heading }}</h2>
           </div>
           <div class="about-mission-description">
@@ -52,7 +52,7 @@
           </div>
         </div>
       </div>
-      <div class="about-value-carousel swiper" data-value-props-carousel role="region" aria-label="Tầm nhìn, Sứ mệnh và Giá trị cốt lõi" aria-roledescription="carousel" tabindex="0">
+      <div class="about-value-carousel swiper" data-value-props-carousel role="region" aria-label="{{ __('ui.about_values_carousel') }}" aria-roledescription="carousel" tabindex="0">
         <div class="about-value-grid swiper-wrapper">
           @foreach ([
             [$about->vision_icon, $about->vision_title, $about->vision_content],
@@ -79,7 +79,7 @@
     </div>
   </section>
 
-  <section class="about-statistics" aria-label="Hoàng Thịnh Luật qua những con số">
+  <section class="about-statistics" aria-label="{{ __('ui.about_statistics') }}">
     <div class="about-statistics-grid" style="--about-background: url('{{ asset('assets/images/about-statistics-bg.png') }}')">
       @foreach ([
         [$about->customers_count, '+', $about->customers_label],
@@ -97,7 +97,7 @@
 
   <section class="about-commitments-section" aria-labelledby="commitment-title">
     <div>
-      <p class="about-eyebrow"><span>Tại sao chọn chúng tôi</span></p>
+      <p class="about-eyebrow"><span>{{ __('ui.why_choose_us') }}</span></p>
       <h2 id="commitment-title" class="about-heading">{{ $about->commitment_title }}</h2>
       <div class="about-commitment-grid">
         @foreach ($about->commitments as $commitment)
@@ -108,7 +108,7 @@
         @endforeach
       </div>
     </div>
-    <div class="about-commitment-image"><img src="{{ asset('assets/images/about-commitment-team.png') }}" alt="Đội ngũ chuyên viên pháp lý" loading="lazy" width="1122" height="1402"></div>
+    <div class="about-commitment-image"><img src="{{ asset('assets/images/about-commitment-team.png') }}" alt="{{ __('ui.legal_team_alt') }}" loading="lazy" width="1122" height="1402"></div>
   </section>
 
   {{-- <section id="doi-ngu" class="about-team about-section" aria-labelledby="team-title">

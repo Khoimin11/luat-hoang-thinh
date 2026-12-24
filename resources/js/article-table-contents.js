@@ -15,7 +15,7 @@ export function initArticleToc(toc) {
   const setExpanded = (expanded) => {
     toc.classList.toggle('is-collapsed', !expanded);
     button.setAttribute('aria-expanded', String(expanded));
-    button.setAttribute('aria-label', expanded ? 'Thu gọn mục lục' : 'Mở rộng mục lục');
+    button.setAttribute('aria-label', expanded ? toc.dataset.collapseLabel : toc.dataset.expandLabel);
     update();
   };
 

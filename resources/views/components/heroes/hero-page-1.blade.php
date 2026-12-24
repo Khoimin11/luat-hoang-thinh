@@ -7,7 +7,7 @@
 
 @php
   $breadcrumbs ??= [
-    ['label' => 'Trang chủ', 'url' => localized_route('home')],
+    ['label' => __('ui.home'), 'url' => localized_route('home')],
     ['label' => $title],
   ];
 @endphp
@@ -16,7 +16,7 @@
   <img class="hero-page-1-image" src="{{ $image }}" alt="" fetchpriority="high">
   <div class="hero-page-1-caption">
     @if (count($breadcrumbs))
-      <nav class="hero-page-1-breadcrumb" aria-label="Đường dẫn trang">
+      <nav class="hero-page-1-breadcrumb" aria-label="{{ __('ui.breadcrumb') }}">
         @foreach ($breadcrumbs as $breadcrumb)
           @unless ($loop->first)<span aria-hidden="true">/</span>@endunless
           @if ($loop->last)

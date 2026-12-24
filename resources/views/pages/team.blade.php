@@ -1,31 +1,31 @@
 @extends('layouts.app')
 
-@section('title', 'Đội ngũ luật sư')
+@section('title', __('ui.team'))
 
 @section('content')
   {{-- Header và footer dùng chung từ layouts.app. --}}
 
   {{-- Section: Hero --}}
   <x-heroes.hero-page-2
-    title="Đội ngũ luật sư"
+    :title="__('ui.team')"
     heading-id="team-title"
     :breadcrumbs="[
-      ['label' => 'Trang chủ', 'url' => localized_route('home')],
-      ['label' => 'Đội ngũ luật sư'],
+      ['label' => __('ui.home'), 'url' => localized_route('home')],
+      ['label' => __('ui.team')],
     ]"
   />
 
   {{-- Section: IntroductionAndFilters --}}
-  <section class="team-intro-section" aria-label="Giới thiệu và phân loại đội ngũ luật sư">
+  <section class="team-intro-section" aria-label="{{ __('ui.team_intro_label') }}">
     <div class="team-intro-container">
       <div class="team-intro-copy">
-        <p class="team-intro-description">Đội ngũ luật sư tại Hoàng Thịnh Luật là những chuyên gia pháp lý giàu kinh nghiệm, được đào tạo bài bản, luôn tận tâm và đặt lợi ích của khách hàng lên hàng đầu.</p>
-        <p class="team-intro-note">Tên, chức danh và kinh nghiệm dưới đây là nội dung minh họa theo ảnh tham chiếu; chân dung sử dụng từ thiết kế hiện có.</p>
+        <p class="team-intro-description">{{ __('ui.team_intro') }}</p>
+        <p class="team-intro-note">{{ __('ui.team_note') }}</p>
       </div>
 
       {{-- Section: TeamFilters — chỉ giao diện, chưa có chức năng lọc. --}}
-      <div class="team-filters" role="group" aria-label="Phân loại đội ngũ">
-        @foreach (['Tất cả', 'Luật sư điều hành', 'Luật sư thành viên', 'Chuyên viên pháp lý'] as $filter)
+      <div class="team-filters" role="group" aria-label="{{ __('ui.team_filters') }}">
+        @foreach ([__('ui.team_filter_all'), __('ui.team_filter_managing'), __('ui.team_filter_member'), __('ui.team_filter_specialist')] as $filter)
           <button class="team-filter {{ $loop->first ? 'is-active' : '' }}" type="button" aria-pressed="{{ $loop->first ? 'true' : 'false' }}" disabled>{{ $filter }}</button>
         @endforeach
       </div>
@@ -33,7 +33,7 @@
   </section>
 
   {{-- Section: LawyerList --}}
-  <section class="team-list-section" aria-label="Danh sách luật sư">
+  <section class="team-list-section" aria-label="{{ __('ui.team_list') }}">
     <div class="team-list-grid">
       @forelse ($lawyers as $lawyer)
         <x-cards.profile-card
@@ -50,7 +50,7 @@
           class="team-list-card"
         />
       @empty
-        <p>Thông tin đội ngũ đang được cập nhật.</p>
+        <p>{{ __('ui.team_empty') }}</p>
       @endforelse
     </div>
   </section>

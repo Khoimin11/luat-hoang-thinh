@@ -4,7 +4,7 @@
 
 @section('content')
   {{-- Section: ArticleBreadcrumb --}}
-  <nav class="article-breadcrumb" aria-label="Đường dẫn trang">
+  <nav class="article-breadcrumb" aria-label="{{ __('ui.breadcrumb') }}">
     <ol>
       @foreach ($breadcrumbs as $breadcrumb)
         @unless ($loop->first)
@@ -34,9 +34,9 @@
             <time datetime="{{ $post->published_at->format('Y-m-d') }}">{{ $post->published_at->format('d/m/Y') }}</time>
           </div>
           {{-- Cụm chia sẻ: dựng giao diện trước. --}}
-          <div class="article-heading-share" role="group" aria-label="Chia sẻ bài viết">
-            <span>Chia sẻ:</span>
-            @foreach ([['link-icon.svg', 'Sao chép liên kết'], ['fb-icon.svg', 'Chia sẻ qua Facebook'], ['insta-icon.svg', 'Chia sẻ qua Instagram']] as [$icon, $label])
+          <div class="article-heading-share" role="group" aria-label="{{ __('ui.share_article') }}">
+            <span>{{ __('ui.share') }}</span>
+            @foreach ([['link-icon.svg', __('ui.copy_link')], ['fb-icon.svg', __('ui.share_facebook')], ['insta-icon.svg', __('ui.share_instagram')]] as [$icon, $label])
               <button type="button" disabled aria-label="{{ $label }}"><img src="{{ asset('assets/icons/'.$icon) }}" alt="" width="16" height="16"></button>
             @endforeach
           </div>
@@ -48,10 +48,10 @@
         <div class="article-body-content">
           {{-- Section: ArticleTableOfContents --}}
           @if ($toc)
-          <nav class="article-toc" data-article-toc data-turbo="false" aria-labelledby="article-toc-title">
+          <nav class="article-toc" data-article-toc data-turbo="false" data-expand-label="{{ __('ui.expand_contents') }}" data-collapse-label="{{ __('ui.collapse_contents') }}" aria-labelledby="article-toc-title">
             <div class="article-toc-header">
-              <h2 id="article-toc-title">Mục lục bài viết</h2>
-              <button class="article-toc-toggle" type="button" aria-expanded="true" aria-controls="article-toc-content" aria-label="Thu gọn mục lục">
+              <h2 id="article-toc-title">{{ __('ui.table_of_contents') }}</h2>
+              <button class="article-toc-toggle" type="button" aria-expanded="true" aria-controls="article-toc-content" aria-label="{{ __('ui.collapse_contents') }}">
                 <img src="{{ asset('assets/icons/muc-luc-icon.png') }}" alt="" width="32" height="32">
               </button>
             </div>
@@ -75,17 +75,17 @@
           @endif
 
           {{-- Section: ArticleContent --}}
-          <article class="article-prose" aria-label="Nội dung bài viết">
+          <article class="article-prose" aria-label="{{ __('ui.article_content') }}">
             @if ($content !== '')
               {!! $content !!}
             @else
-              <p>Nội dung bài viết đang được cập nhật.</p>
+              <p>{{ __('ui.article_content_empty') }}</p>
             @endif
           </article>
         </div>
 
         {{-- Section: ArticleSidebar --}}
-        <aside class="article-sidebar" aria-label="Bài viết mới nhất và dịch vụ luật">
+        <aside class="article-sidebar" aria-label="{{ __('ui.latest_posts_and_services') }}">
           @include('partials.sidebar.latest-posts', ['posts' => $latestPosts])
           @if ($isPractice)
             @include('partials.sidebar.services')
@@ -102,7 +102,7 @@
   <section class="home-news article-related" aria-labelledby="article-related-title">
     <div class="home-news-container">
       <div class="home-news-header">
-        <h2 id="article-related-title">Bài viết liên quan <img src="{{ asset('assets/icons/2970777 1.svg') }}" alt="" width="32" height="32" loading="lazy"></h2>
+        <h2 id="article-related-title">{{ __('ui.related_posts') }} <img src="{{ asset('assets/icons/2970777 1.svg') }}" alt="" width="32" height="32" loading="lazy"></h2>
         <x-buttons.view-more-button :href="$listUrl" />
       </div>
       <div class="article-related-carousel">
@@ -117,15 +117,15 @@
               :href="localized_route('post-detail', ['slug' => $relatedPost->slug])"
             />
           @empty
-            <p>Chưa có bài viết liên quan.</p>
+            <p>{{ __('ui.related_posts_empty') }}</p>
           @endforelse
           <x-buttons.view-more-button class="cards-view-more" :href="$listUrl" />
         </div>
         {{-- Nút chuyển slide: chỉ dựng giao diện, chưa gắn chức năng. --}}
-        <button class="article-related-arrow article-related-prev" type="button" aria-label="Bài viết trước" disabled>
+        <button class="article-related-arrow article-related-prev" type="button" aria-label="{{ __('ui.previous_post') }}" disabled>
           <img src="{{ asset('assets/icons/button-previous-slide.png') }}" alt="" width="56" height="56" loading="lazy">
         </button>
-        <button class="article-related-arrow article-related-next" type="button" aria-label="Bài viết tiếp theo" disabled>
+        <button class="article-related-arrow article-related-next" type="button" aria-label="{{ __('ui.next_post') }}" disabled>
           <img src="{{ asset('assets/icons/button-next-slide.png') }}" alt="" width="56" height="56" loading="lazy">
         </button>
       </div>

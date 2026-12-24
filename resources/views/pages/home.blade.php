@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Hoàng Thịnh Luật')
+@section('title', __('ui.company_name'))
 
 @section('content')
   {{-- Section: HomeHero --}}
@@ -26,27 +26,27 @@
     <div class="home-hero-container">
       <div class="home-hero-copy">
         <div class="home-hero-brand">
-          <p class="home-hero-eyebrow">Công ty Luật</p>
-          <h1 id="home-hero-title">Hoàng Thịnh Luật</h1>
-          <p class="home-hero-tagline">Vững pháp lý - vững niềm tin</p>
+          <p class="home-hero-eyebrow">{{ __('ui.home_hero_eyebrow') }}</p>
+          <h1 id="home-hero-title">{{ __('ui.company_name') }}</h1>
+          <p class="home-hero-tagline">{{ __('ui.home_hero_tagline') }}</p>
         </div>
-        <p class="home-hero-description">Pháp lý chuyên sâu - Bảo vệ tối đa quyền và lợi ích của khách hàng</p>
+        <p class="home-hero-description">{{ __('ui.home_hero_description') }}</p>
         <div class="home-hero-actions">
-          <a class="home-hero-booking" href="{{ localized_route('contact') }}#contact-message-title">Đặt lịch tư vấn</a>
-          <a class="home-hero-contact" href="tel:0913849072">Gọi ngay luật sư tư vấn: 0913.849.072</a>
+          <a class="home-hero-booking" href="{{ localized_route('contact') }}#contact-message-title">{{ __('ui.book_consultation') }}</a>
+          <a class="home-hero-contact" href="tel:0913849072">{{ __('ui.call_lawyer') }}</a>
         </div>
       </div>
     </div>
   </section>
 
   {{-- Section: ValuePropsImages --}}
-  <section class="home-value-images" aria-label="Giá trị đồng hành của Hoàng Thịnh Luật">
-    <div class="home-value-images-carousel swiper" data-value-props-carousel role="region" aria-label="Giá trị đồng hành" aria-roledescription="carousel">
+  <section class="home-value-images" aria-label="{{ __('ui.home_value_images') }}">
+    <div class="home-value-images-carousel swiper" data-value-props-carousel role="region" aria-label="{{ __('ui.home_values_carousel') }}" aria-roledescription="carousel">
       <div class="home-value-images-grid swiper-wrapper">
       @foreach ([
-        ['value-props-1.png', 'Pháp lý chuyên sâu — Bảo vệ tối đa quyền và lợi ích hợp pháp của khách hàng'],
-        ['value-props-2.png', 'Điểm tựa pháp lý tin cậy của khách hàng'],
-        ['value-props-3.png', 'Đồng hành với khách hàng kiến tạo giá trị bền vững'],
+        ['value-props-1.png', __('ui.home_value_alt_1')],
+        ['value-props-2.png', __('ui.home_value_alt_2')],
+        ['value-props-3.png', __('ui.home_value_alt_3')],
       ] as [$image, $description])
         <div class="swiper-slide">
           <img src="{{ asset('assets/images/'.$image) }}" alt="{{ $description }}" width="1448" height="1086" loading="lazy">
@@ -61,8 +61,8 @@
     <div class="home-practice-container">
       <div class="home-practice-header">
         <div>
-          <p class="home-practice-eyebrow"><span>Dịch Vụ Pháp Lý</span></p>
-          <h2 id="home-practice-title">Lĩnh vực hoạt động chính <img src="{{ asset('assets/icons/2970777 1.svg') }}" alt="" width="32" height="32" loading="lazy"></h2>
+          <p class="home-practice-eyebrow"><span>{{ __('ui.legal_services_eyebrow') }}</span></p>
+          <h2 id="home-practice-title">{{ __('ui.main_practice_areas') }} <img src="{{ asset('assets/icons/2970777 1.svg') }}" alt="" width="32" height="32" loading="lazy"></h2>
         </div>
         <x-buttons.view-more-button :href="localized_route('practice-areas')" />
       </div>
@@ -77,25 +77,25 @@
               :description="$area->description"
             />
           @empty
-            <p>Thông tin lĩnh vực đang được cập nhật.</p>
+            <p>{{ __('ui.practice_empty') }}</p>
           @endforelse
           <x-buttons.view-more-button class="cards-view-more" :href="localized_route('practice-areas')" />
         </div>
         <aside class="home-practice-reasons" aria-labelledby="home-practice-reasons-title" style="--practice-background: url('{{ asset('assets/images/home-practice-reason-bg-img.png') }}')">
-          <p class="home-practice-reasons-eyebrow">Vì sao chọn</p>
-          <h3 id="home-practice-reasons-title">Hoàng Thịnh Luật?</h3>
+          <p class="home-practice-reasons-eyebrow">{{ __('ui.why_choose') }}</p>
+          <h3 id="home-practice-reasons-title">{{ __('ui.why_choose_company') }}</h3>
           <ul>
             @foreach ([
-              'Đội ngũ luật sư, chuyên viên pháp lý giàu kinh nghiệm thực chiến.',
-              'Tư vấn chiến lược, giải pháp pháp lý tối ưu diện rộng.',
-              'Bảo mật thông tin khách hàng tuyệt đối.',
-              'Chi phí hợp lý, minh bạch, không phát sinh bất ngờ.',
-              'Luôn đặt lợi ích hợp pháp của khách hàng lên hàng đầu.',
+              __('ui.home_reason_1'),
+              __('ui.home_reason_2'),
+              __('ui.home_reason_3'),
+              __('ui.home_reason_4'),
+              __('ui.home_reason_5'),
             ] as $reason)
               <li><span aria-hidden="true"><img src="{{ asset('assets/icons/check.svg') }}" alt="" width="12" height="12" loading="lazy"></span>{{ $reason }}</li>
             @endforeach
           </ul>
-          <a class="home-practice-contact" href="{{ localized_route('about') }}#tu-van">Liên hệ ngay <img src="{{ asset('assets/icons/arrow-right.svg') }}" alt="" width="16" height="16" loading="lazy"></a>
+          <a class="home-practice-contact" href="{{ localized_route('about') }}#tu-van">{{ __('ui.contact_now') }} <img src="{{ asset('assets/icons/arrow-right.svg') }}" alt="" width="16" height="16" loading="lazy"></a>
         </aside>
       </div>
     </div>
@@ -105,8 +105,8 @@
     <div class="home-news-container">
       <div class="home-news-header">
         <div>
-          <p class="home-news-eyebrow"><span>Tin tức & Bài viết</span></p>
-          <h2 id="home-news-title">Cập nhật pháp luật, đồng hành cùng bạn <img src="{{ asset('assets/icons/2970777 1.svg') }}" alt="" width="32" height="32" loading="lazy"></h2>
+          <p class="home-news-eyebrow"><span>{{ __('ui.news_and_articles') }}</span></p>
+          <h2 id="home-news-title">{{ __('ui.home_news_heading') }} <img src="{{ asset('assets/icons/2970777 1.svg') }}" alt="" width="32" height="32" loading="lazy"></h2>
         </div>
         <x-buttons.view-more-button :href="localized_route('news')" />
       </div>
@@ -121,7 +121,7 @@
             :href="localized_route('post-detail', ['slug' => $post->slug])"
           />
         @empty
-          <p>Bài viết đang được cập nhật.</p>
+          <p>{{ __('ui.no_posts') }}</p>
         @endforelse
         <x-buttons.view-more-button class="cards-view-more" :href="localized_route('news')" />
       </div>
