@@ -78,7 +78,7 @@ export function initHeaderMenu(header) {
     }
     navigation.classList.toggle('is-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+    menuToggle.setAttribute('aria-label', open ? menuToggle.dataset.closeLabel : menuToggle.dataset.openLabel);
     backdrop.hidden = !open;
     document.documentElement.classList.toggle('has-mobile-menu', open);
     if (open) navigation.scrollTop = 0;

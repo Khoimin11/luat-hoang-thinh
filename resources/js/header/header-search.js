@@ -34,7 +34,7 @@ export function initHeaderSearch(header) {
       }
     }
     button.setAttribute('aria-expanded', String(open));
-    button.setAttribute('aria-label', open ? 'Đóng tìm kiếm' : 'Mở tìm kiếm');
+    button.setAttribute('aria-label', open ? button.dataset.closeLabel : button.dataset.openLabel);
     form.classList.toggle('is-open', open);
     form.inert = !open;
     if (!open) header.dispatchEvent(new CustomEvent('header:search-close'));
