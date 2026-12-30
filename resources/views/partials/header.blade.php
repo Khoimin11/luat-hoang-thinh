@@ -5,6 +5,7 @@
             <img class="header-logo-wordmark" src="{{ asset('assets/images/logo-wordmark.png') }}" width="260" height="38" alt="Hoàng Thịnh Luật — Law toward perfection">
         </a>
         <div class="header-right">
+            <div class="header-navigation-viewport">
             <nav id="main-navigation" class="header-navigation" aria-label="{{ __('ui.main_navigation') }}" :class="{ 'is-open': menuOpen }" :inert="!isDesktop && !menuOpen">
                 <a class="header-link {{ request()->routeIs('home', 'en.home') ? 'is-active' : '' }}" href="{{ localized_route('home') }}" @if(request()->routeIs('home', 'en.home')) aria-current="page" @endif>{{ __('ui.home') }}</a>
                 <a class="header-link {{ request()->routeIs('about', 'en.about') ? 'is-active' : '' }}" href="{{ localized_route('about') }}" @if(request()->routeIs('about', 'en.about')) aria-current="page" @endif>{{ __('ui.about') }}</a>
@@ -24,6 +25,7 @@
                 </div>
                 <a class="header-link {{ request()->routeIs('contact', 'en.contact') ? 'is-active' : '' }}" href="{{ localized_route('contact') }}" @if(request()->routeIs('contact', 'en.contact')) aria-current="page" @endif>{{ __('ui.contact') }}</a>
             </nav>
+            </div>
             <div class="header-actions">
                 <a class="header-hotline" href="" aria-label="{{ __('ui.free_consultation') }}: 0913 849 072">
                     <span class="hotline-copy"><small>{{ __('ui.free_consultation') }}</small><strong>0913.849.072</strong></span>
