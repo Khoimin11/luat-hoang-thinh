@@ -1,7 +1,6 @@
 import { dismissOnOutsideClick } from './outside-dismiss';
 
 export function initLanguageSwitcher(switcher) {
-  const buttons = [...switcher.querySelectorAll('.language-option')];
   const trigger = switcher.querySelector('.language-trigger');
   const mobile = window.matchMedia('(max-width: 767px)');
   const header = switcher.closest('.site-header');
@@ -25,13 +24,10 @@ export function initLanguageSwitcher(switcher) {
     const selected = event.target.closest('.language-option');
     if (!selected) return;
 
-    switcher.dataset.language = selected.dataset.language;
-    buttons.forEach((button) => {
-      button.setAttribute('aria-pressed', String(button === selected));
-    });
-    trigger.replaceChildren(...[...selected.children].map((child) => child.cloneNode(true)));
     close();
-    if (mobile.matches) trigger.focus({ preventScroll: true });
+    if (selected.dataset.language !== switcher.dataset.language) {
+      window.location.assign(selected.dataset.url);
+    }
   });
 
   dismissOnOutsideClick({
@@ -51,4 +47,10 @@ export function initLanguageSwitcher(switcher) {
   });
   mobile.addEventListener('change', close);
   document.addEventListener('turbo:before-visit', close);
+  document.addEventListener('turbo:before-render', (event) => {
+    const options = event.detail.newBody.querySelectorAll('.language-option');
+    options.forEach((option) => {
+      switcher.querySelector(`[data-language="${option.dataset.language}"]`).dataset.url = option.dataset.url;
+    });
+  });
 }

@@ -41,7 +41,7 @@
                     </button>
                     <div id="language-options" class="language-options">
                     @foreach ([['vi', 'VN', 'lang-vn.svg', 'Tiếng Việt'], ['en', 'EN', 'lang-eng.svg', 'English']] as [$code, $label, $flag, $name])
-                        <button class="language-option" type="button" data-language="{{ $code }}" lang="{{ $code }}" aria-label="{{ $name }}" aria-pressed="{{ $code === app()->getLocale() ? 'true' : 'false' }}">
+                        <button class="language-option" type="button" data-language="{{ $code }}" data-url="{{ $languageUrls[$code] }}" lang="{{ $code }}" aria-label="{{ $name }}" aria-pressed="{{ $code === app()->getLocale() ? 'true' : 'false' }}">
                             <img class="language-flag" src="{{ asset('assets/icons/'.$flag) }}" width="20" height="20" alt="">
                             <span>{{ $label }}</span>
                         </button>

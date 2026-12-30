@@ -63,7 +63,7 @@ return [
     'posts' => 'Articles',
     'practice_empty' => 'Practice area information is being updated.',
     'home_hero_eyebrow' => 'Law Firm',
-    'home_hero_tagline' => 'Strong legal foundations - Lasting trust',
+    'home_hero_tagline' => 'Expertise you trust',
     'home_hero_description' => 'Specialized legal services - Protecting our clients’ rights and interests',
     'book_consultation' => 'Book a consultation',
     'call_lawyer' => 'Call a lawyer now: 0913.849.072',
