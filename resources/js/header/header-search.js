@@ -46,6 +46,9 @@ export function initHeaderSearch(header) {
   };
 
   button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  form.addEventListener('submit', (event) => {
+    if (form.elements.q.value.trim() === '') event.preventDefault();
+  });
   header.addEventListener('header:panel-open', (event) => {
     if (event.detail !== 'search') setOpen(false);
   });

@@ -52,6 +52,21 @@ class Post extends Model
             });
     }
 
+    public function scopeSearch(Builder $query, string $keyword): Builder
+    {
+        $keyword = self::normalizeSearchText($keyword);
+        if ($keyword === '') {
+            return $query->whereRaw('1 = 0');
+        }
+
+        $keyword = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $keyword);
+        foreach (explode(' ', $keyword) as $word) {
+            $query->whereRaw("search_text LIKE ? ESCAPE '!'", ['%'.$word.'%']);
+        }
+
+        return $query->orderByRaw("CASE WHEN title_search LIKE ? ESCAPE '!' THEN 0 ELSE 1 END", ['%'.$keyword.'%']);
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(NewsCategory::class, 'news_category_id');
