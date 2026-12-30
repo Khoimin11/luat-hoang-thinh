@@ -21,11 +21,21 @@ class HeaderComposer
             ->orderBy('sort_order')->orderBy('id')->get();
 
         $routeName = str_replace('en.', '', request()->route()->getName());
+        $searchScope = match ($routeName) {
+            'practice-areas', 'practice-areas.show' => 'linh-vuc',
+            'news', 'news.category' => 'kien-thuc',
+            'post-detail' => $view->getData()['post']->practice_area_id !== null ? 'linh-vuc' : 'kien-thuc',
+            'search' => in_array(request('muc'), ['linh-vuc', 'kien-thuc'], true) ? request('muc') : null,
+            default => null,
+        };
         $languageUrls = [];
 
         foreach (['vi', 'en'] as $lang) {
             $targetRoute = ($lang === 'en' ? 'en.' : '').$routeName;
             $parameters = $routeName === 'search' ? request()->only('q') : request()->route()->parameters();
+            if ($routeName === 'search' && $searchScope) {
+                $parameters['muc'] = $searchScope;
+            }
 
             if ($lang !== app()->getLocale() && isset($parameters['slug'])) {
                 $model = match ($routeName) {
@@ -54,6 +64,6 @@ class HeaderComposer
             $languageUrls[$lang] = route($targetRoute, $parameters);
         }
 
-        $view->with(compact('menuGroups', 'menuCategories', 'languageUrls'));
+        $view->with(compact('menuGroups', 'menuCategories', 'languageUrls', 'searchScope'));
     }
 }

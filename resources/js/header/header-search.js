@@ -66,4 +66,12 @@ export function initHeaderSearch(header) {
     }
   });
   document.addEventListener('turbo:before-visit', () => setOpen(false));
+  document.addEventListener('turbo:before-render', (event) => {
+    const nextForm = event.detail.newBody.querySelector('.header-search-form');
+    setOpen(false);
+    form.action = nextForm.action;
+    form.elements.q.placeholder = nextForm.elements.q.placeholder;
+    form.elements.q.value = '';
+    form.elements.muc.replaceWith(nextForm.elements.muc.cloneNode(true));
+  });
 }

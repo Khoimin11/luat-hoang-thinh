@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class Post extends Model
 {
@@ -15,6 +16,29 @@ class Post extends Model
         'published_at' => 'datetime',
         'is_featured' => 'boolean',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(fn (Post $post) => $post->updateSearchFields());
+    }
+
+    public static function normalizeSearchText(string $text): string
+    {
+        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = preg_replace('/<[^>]*>/', ' ', $text);
+
+        return Str::of($text)->ascii()->lower()->squish()->toString();
+    }
+
+    public function updateSearchFields(): void
+    {
+        $this->title_search = self::normalizeSearchText($this->title);
+        $this->search_text = self::normalizeSearchText(implode(' ', [
+            $this->title,
+            $this->excerpt ?? '',
+            $this->content ?? '',
+        ]));
+    }
 
     public function scopePublished(Builder $query): Builder
     {

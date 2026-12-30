@@ -58,6 +58,7 @@
     <form id="header-search-form" class="header-search-form" action="{{ localized_route('search') }}" method="get" role="search" data-turbo="false" inert>
         <label class="sr-only" for="header-search-input">{{ __('ui.search') }}</label>
         <input id="header-search-input" type="search" name="q" placeholder="{{ __('ui.search') }}..." autocomplete="off">
+        <input type="hidden" name="muc" value="{{ $searchScope }}" @disabled(!$searchScope)>
         <button class="header-search-submit" type="submit" aria-label="{{ __('ui.search') }}">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </button>
