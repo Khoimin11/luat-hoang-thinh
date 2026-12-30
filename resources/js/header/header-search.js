@@ -25,6 +25,7 @@ export function initHeaderSearch(header) {
       }
     } else {
       form.elements.q.blur();
+      form.reset();
       if (savedScrollY !== null) {
         root.classList.remove('has-header-search');
         window.scrollTo({ top: savedScrollY, behavior: 'instant' });
@@ -64,7 +65,5 @@ export function initHeaderSearch(header) {
       button.focus();
     }
   });
-  // Chưa nối dữ liệu tìm kiếm.
-  form.addEventListener('submit', (event) => event.preventDefault());
   document.addEventListener('turbo:before-visit', () => setOpen(false));
 }

@@ -7,11 +7,14 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\LawyerController;
+use App\Http\Controllers\SearchController;
 use App\Http\Middleware\SetLanguage;
 
 $pages = function (array $paths) {
     // Trang chủ
     Route::get('/', [HomeController::class, 'index'])->name('home');
+
+    Route::get($paths['search'], [SearchController::class, 'index'])->name('search');
 
     // Trang giới thiệu
     Route::get($paths['about'], [AboutController::class, 'index'])->name('about');
@@ -34,6 +37,7 @@ $pages = function (array $paths) {
 };
 
 $viPaths = [
+    'search' => '/tim-kiem',
     'about' => '/gioi-thieu',
     'practice-areas' => '/linh-vuc-hoat-dong',
     'news' => '/kien-thuc-phap-ly',
@@ -43,6 +47,7 @@ $viPaths = [
 ];
 
 $enPaths = [
+    'search' => '/search',
     'about' => '/about-us',
     'practice-areas' => '/practice-areas',
     'news' => '/legal-insights',

@@ -25,7 +25,7 @@ class HeaderComposer
 
         foreach (['vi', 'en'] as $lang) {
             $targetRoute = ($lang === 'en' ? 'en.' : '').$routeName;
-            $parameters = request()->route()->parameters();
+            $parameters = $routeName === 'search' ? request()->only('q') : request()->route()->parameters();
 
             if ($lang !== app()->getLocale() && isset($parameters['slug'])) {
                 $model = match ($routeName) {
