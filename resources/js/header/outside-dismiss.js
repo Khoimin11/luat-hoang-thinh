@@ -1,6 +1,6 @@
 let suppressClick = false;
 
-export function dismissOnOutsideClick({ isOpen, contains, close }) {
+export function dismissOnOutsideClick({ isOpen, contains, close, signal }) {
   const isOutside = (event) => isOpen() && !contains(event.target);
 
   document.addEventListener('pointerdown', (event) => {
@@ -10,7 +10,7 @@ export function dismissOnOutsideClick({ isOpen, contains, close }) {
     event.stopImmediatePropagation();
     suppressClick = true;
     close();
-  }, { capture: true });
+  }, { capture: true, signal });
 
   document.addEventListener('click', (event) => {
     if (suppressClick && event.detail > 0) {
@@ -23,5 +23,5 @@ export function dismissOnOutsideClick({ isOpen, contains, close }) {
     event.preventDefault();
     event.stopImmediatePropagation();
     close();
-  }, { capture: true });
+  }, { capture: true, signal });
 }

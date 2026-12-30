@@ -5,12 +5,17 @@ export function headerMenu() {
     menuOpen: false,
     isDesktop: window.matchMedia('(min-width: 1536px)').matches,
     init() {
-      initHeaderMenu(this.$el, this);
+      this.cleanup = initHeaderMenu(this.$el, this);
+    },
+    destroy() {
+      this.cleanup();
     },
   };
 }
 
 function initHeaderMenu(header, menu) {
+  const controller = new AbortController();
+  const { signal } = controller;
   const navigation = header.querySelector('.header-navigation');
   const menuToggle = header.querySelector('[data-menu-toggle]');
   const dropdowns = [...header.querySelectorAll('[data-practice-dropdown], [data-header-dropdown]')].map((element) => ({
@@ -47,11 +52,11 @@ function initHeaderMenu(header, menu) {
   };
   window.addEventListener('scroll', () => {
     if (!scrollFrame) scrollFrame = requestAnimationFrame(updateHeaderVisibility);
-  }, { passive: true });
-  mobile.addEventListener('change', showHeader);
-  header.addEventListener('focusin', showHeader);
-  header.addEventListener('header:search-close', showHeader);
-  document.addEventListener('turbo:load', showHeader);
+  }, { passive: true, signal });
+  mobile.addEventListener('change', showHeader, { signal });
+  header.addEventListener('focusin', showHeader, { signal });
+  header.addEventListener('header:search-close', showHeader, { signal });
+  document.addEventListener('turbo:load', showHeader, { signal });
 
   // Panel cuộn trong phần màn hình còn lại bên dưới hàng logo.
   const updateHeaderHeight = () => {
@@ -62,8 +67,8 @@ function initHeaderMenu(header, menu) {
   };
   const headerObserver = new ResizeObserver(updateHeaderHeight);
   headerObserver.observe(header);
-  window.addEventListener('resize', updateHeaderHeight);
-  window.visualViewport?.addEventListener('resize', updateHeaderHeight);
+  window.addEventListener('resize', updateHeaderHeight, { signal });
+  window.visualViewport?.addEventListener('resize', updateHeaderHeight, { signal });
   updateHeaderHeight();
 
   const setDropdown = (dropdown, open, fromHover = false) => {
@@ -97,8 +102,9 @@ function initHeaderMenu(header, menu) {
 
   header.addEventListener('header:panel-open', (event) => {
     if (event.detail !== 'menu') setNavigation(false);
-  });
+  }, { signal });
   dismissOnOutsideClick({
+    signal,
     isOpen: () => menu.menuOpen,
     contains: (target) => navigation.contains(target) || menuToggle.contains(target)
       || Boolean(target.closest('[data-search-toggle], .language-trigger, .language-option')),
@@ -107,7 +113,7 @@ function initHeaderMenu(header, menu) {
       showHeader();
     },
   });
-  document.addEventListener('turbo:before-render', () => setNavigation(false));
+  document.addEventListener('turbo:before-render', () => setNavigation(false), { signal });
 
   dropdowns.forEach((dropdown) => {
     const { element, trigger, panel } = dropdown;
@@ -117,7 +123,7 @@ function initHeaderMenu(header, menu) {
     };
     trigger.addEventListener('click', () => {
       setDropdown(dropdown, panel.hidden || dropdown.openedByHover);
-    });
+    }, { signal });
     const scheduleClose = () => {
       if (!desktop.matches || !hover.matches) return;
       cancelClose();
@@ -135,23 +141,23 @@ function initHeaderMenu(header, menu) {
         && event.clientY >= menuBounds.bottom && event.clientY <= panelBounds.top;
       if (inside(menuBounds) || inside(panelBounds) || inBridge) cancelClose();
       else if (!dropdown.closeTimer) scheduleClose();
-    });
+    }, { signal });
     element.addEventListener('mouseenter', () => {
       cancelClose();
       if (desktop.matches && hover.matches && panel.hidden) setDropdown(dropdown, true, true);
-    });
-    element.addEventListener('mouseleave', scheduleClose);
-    panel.addEventListener('mouseenter', cancelClose);
-    panel.addEventListener('mouseleave', scheduleClose);
+    }, { signal });
+    element.addEventListener('mouseleave', scheduleClose, { signal });
+    panel.addEventListener('mouseenter', cancelClose, { signal });
+    panel.addEventListener('mouseleave', scheduleClose, { signal });
     element.addEventListener('focusout', (event) => {
       if (desktop.matches && !element.contains(event.relatedTarget)) setDropdown(dropdown, false);
-    });
+    }, { signal });
     trigger.addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowDown') return;
       event.preventDefault();
       setDropdown(dropdown, true);
       panel.querySelector('a')?.focus();
-    });
+    }, { signal });
   });
   navigation.addEventListener('click', (event) => {
     const link = event.target.closest('a[href]');
@@ -167,14 +173,14 @@ function initHeaderMenu(header, menu) {
       event.preventDefault();
     }
     setNavigation(false);
-  });
+  }, { signal });
   document.addEventListener('pointerdown', (event) => {
     // Mobile: kéo ở vùng đệm hoặc thanh cuộn không được đóng dropdown.
     if (desktop.matches) dropdowns.forEach((dropdown) => {
       if (!dropdown.element.contains(event.target)) setDropdown(dropdown, false);
     });
     if (desktop.matches && !header.contains(event.target)) setNavigation(false);
-  });
+  }, { signal });
   header.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
     const openDropdown = dropdowns.find((dropdown) => !dropdown.panel.hidden);
@@ -185,9 +191,16 @@ function initHeaderMenu(header, menu) {
       setNavigation(false);
       menuToggle.focus();
     }
-  });
+  }, { signal });
   desktop.addEventListener('change', () => {
     menu.isDesktop = desktop.matches;
     setNavigation(false);
-  });
+  }, { signal });
+
+  return () => {
+    controller.abort();
+    headerObserver.disconnect();
+    cancelAnimationFrame(scrollFrame);
+    setNavigation(false);
+  };
 }
