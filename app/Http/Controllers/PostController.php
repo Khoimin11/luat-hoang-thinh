@@ -49,7 +49,7 @@ class PostController extends Controller
             ->latest('published_at')->orderByDesc('id')->take(5)->get();
         $relatedPosts = Post::published()->where('id', '!=', $post->id)
             ->where($parentColumn, $post->getAttribute($parentColumn))
-            ->latest('published_at')->orderByDesc('id')->take(4)->get();
+            ->latest('published_at')->orderByDesc('id')->take(12)->get();
 
         return view('pages.post-detail', compact(
             'post', 'content', 'toc', 'practiceAreas', 'newsCategories', 'breadcrumbs',

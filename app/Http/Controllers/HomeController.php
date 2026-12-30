@@ -15,8 +15,8 @@ class HomeController extends Controller
             ->orderBy('sort_order')->orderBy('id')->get();
 
         $featuredPosts = Post::published()
-            ->where('is_featured', true)
-            ->latest('published_at')->orderByDesc('id')->take(4)->get();
+            ->orderByDesc('is_featured')
+            ->latest('published_at')->orderByDesc('id')->take(12)->get();
 
         return view('pages.home', compact('practiceAreas', 'featuredPosts'));
     }

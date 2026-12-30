@@ -105,10 +105,13 @@
         <h2 id="article-related-title">{{ __('ui.related_posts') }} <img src="{{ asset('assets/icons/2970777 1.svg') }}" alt="" width="32" height="32" loading="lazy"></h2>
         <x-buttons.view-more-button :href="$listUrl" />
       </div>
-      <div class="article-related-carousel">
-        <div class="home-news-grid">
-          @forelse ($relatedPosts as $relatedPost)
+      @if ($relatedPosts->isNotEmpty())
+      <div class="article-related-carousel" data-related-posts-slider>
+        <div class="article-related-viewport swiper">
+          <div class="swiper-wrapper">
+          @foreach ($relatedPosts as $relatedPost)
             <x-cards.blog-card
+              class="swiper-slide"
               :image="asset($relatedPost->image ?: 'assets/images/Image-3.png')"
               :image-alt="$relatedPost->image_alt ?? $relatedPost->title"
               :title="$relatedPost->title"
@@ -116,12 +119,9 @@
               :date="$relatedPost->published_at"
               :href="localized_route('post-detail', ['slug' => $relatedPost->slug])"
             />
-          @empty
-            <p>{{ __('ui.related_posts_empty') }}</p>
-          @endforelse
-          <x-buttons.view-more-button class="cards-view-more" :href="$listUrl" />
+          @endforeach
+          </div>
         </div>
-        {{-- Nút chuyển slide: chỉ dựng giao diện, chưa gắn chức năng. --}}
         <button class="article-related-arrow article-related-prev" type="button" aria-label="{{ __('ui.previous_post') }}" disabled>
           <img src="{{ asset('assets/icons/button-previous-slide.png') }}" alt="" width="56" height="56" loading="lazy">
         </button>
@@ -129,6 +129,9 @@
           <img src="{{ asset('assets/icons/button-next-slide.png') }}" alt="" width="56" height="56" loading="lazy">
         </button>
       </div>
+      @else
+        <p class="mt-8">{{ __('ui.related_posts_empty') }}</p>
+      @endif
     </div>
   </section>
 

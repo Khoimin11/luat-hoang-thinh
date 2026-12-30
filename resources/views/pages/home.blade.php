@@ -110,21 +110,34 @@
         </div>
         <x-buttons.view-more-button :href="localized_route('news')" />
       </div>
-      <div class="home-news-grid">
-        @forelse ($featuredPosts as $post)
-          <x-cards.blog-card
-            :image="$post->image ? asset($post->image) : asset('assets/images/Image-3.png')"
-            :image-alt="$post->image_alt ?? $post->title"
-            :title="$post->title"
-            :description="$post->excerpt"
-            :date="$post->published_at"
-            :href="localized_route('post-detail', ['slug' => $post->slug])"
-          />
-        @empty
-          <p>{{ __('ui.no_posts') }}</p>
-        @endforelse
-        <x-buttons.view-more-button class="cards-view-more" :href="localized_route('news')" />
+      @if ($featuredPosts->isNotEmpty())
+      <div class="article-related-carousel" data-related-posts-slider>
+        <div class="article-related-viewport swiper">
+          <div class="swiper-wrapper">
+            @foreach ($featuredPosts as $post)
+              <x-cards.blog-card
+                class="swiper-slide"
+                :image="$post->image ? asset($post->image) : asset('assets/images/Image-3.png')"
+                :image-alt="$post->image_alt ?? $post->title"
+                :title="$post->title"
+                :description="$post->excerpt"
+                :date="$post->published_at"
+                :href="localized_route('post-detail', ['slug' => $post->slug])"
+              />
+            @endforeach
+          </div>
+        </div>
+        <button class="article-related-arrow article-related-prev" type="button" aria-label="{{ __('ui.previous_post') }}" disabled>
+          <img src="{{ asset('assets/icons/button-previous-slide.png') }}" alt="" width="56" height="56" loading="lazy">
+        </button>
+        <button class="article-related-arrow article-related-next" type="button" aria-label="{{ __('ui.next_post') }}" disabled>
+          <img src="{{ asset('assets/icons/button-next-slide.png') }}" alt="" width="56" height="56" loading="lazy">
+        </button>
       </div>
+      @else
+        <p class="mt-8">{{ __('ui.no_posts') }}</p>
+      @endif
+      <x-buttons.view-more-button class="cards-view-more" :href="localized_route('news')" />
     </div>
   </section>
 @endsection

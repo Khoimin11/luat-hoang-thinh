@@ -332,12 +332,14 @@
     .home-news { @apply bg-white px-5 py-12 sm:px-8 md:py-16 xl:px-20; }
     .home-news-container { @apply mx-auto w-full max-w-7xl; }
     .home-news-header > div { min-width: 0; }
-    .home-news-grid { @apply mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4; }
 
     /* Bài viết liên quan */
     .home-news.article-related { @apply pt-12 pb-8; }
-    .article-related-carousel { @apply relative; }
-    .article-related-arrow { @apply absolute top-1/2 z-10 size-10 -translate-y-1/2 border-0 bg-transparent p-0 sm:size-12 xl:size-14; cursor: default; }
+    .article-related-carousel { @apply relative mt-8; }
+    .article-related-viewport .swiper-slide { height: auto; }
+    .article-related-arrow { @apply absolute top-1/2 z-10 size-10 -translate-y-1/2 border-0 bg-transparent p-0 sm:size-12 xl:size-14; }
+    .article-related-arrow:disabled { cursor: default; opacity: .4; }
+    .article-related-carousel .swiper-button-lock { display: none; }
     .article-related-prev { @apply left-0 -translate-x-1/2 xl:-left-15 xl:translate-x-0; }
     .article-related-next { @apply right-0 translate-x-1/2 xl:-right-15 xl:translate-x-0; }
     .article-related-arrow img { @apply block size-full; }
@@ -564,6 +566,7 @@
     .about-form-row > div { min-width: 0; }
     .about-consultation-form label { @apply mb-1.5 block text-sm leading-5 font-medium text-white; }
     .about-consultation-form input, .about-consultation-form select, .about-consultation-form textarea { @apply w-full rounded-2xl border-0 px-4 py-3.5 font-sans text-base leading-6 font-normal text-white outline-offset-2; background-color: var(--consultation-field-background); }
+    .about-consultation-form :is(input, textarea) { cursor: default; }
     .about-consultation-form :is(input, textarea):is(:autofill, :-webkit-autofill) { transition: background-color 99999s ease-in-out 0s; -webkit-text-fill-color: white; caret-color: white; }
     .about-consultation-form ::placeholder { color: rgb(255 255 255 / 60%); opacity: 1; font-size: 16px; font-weight: 400; line-height: 24px; font-style: italic; }
     .about-consultation-form :disabled { opacity: 1; cursor: default; }
@@ -1048,7 +1051,7 @@
     .home-practice-header .view-more, .home-news:not(.article-related) .view-more { min-width: 0; padding: 8px 12px; font-size: 14px; line-height: 22px; }
     .home-practice-layout { margin-top: 24px; grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .home-practice-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .practice-areas-grid, .practice-detail-posts, .home-news-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .practice-areas-grid, .practice-detail-posts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .practice-detail-heading { font-size: 22px; line-height: 30px; padding-bottom: 16px; }
     .pagination { flex-wrap: nowrap; max-width: 100%; gap: 6px; }
     .pagination-pages-desktop { display: none; }
@@ -1075,7 +1078,7 @@
     .home-practice-contact { min-height: 44px; padding-block: 10px; font-size: 14px; line-height: 24px; }
 
     /* Thẻ bài viết: mobile */
-    .home-news:not(.article-related) .home-news-grid { margin-top: 24px; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .home-news:not(.article-related) .article-related-carousel { margin-top: 24px; }
     .blog-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: start; padding: 8px; border-radius: 16px; }
     .blog-card-image { width: 96px; height: 96px; min-height: 0; align-self: start; aspect-ratio: 1; border-radius: 12px; }
     .blog-card-image img { width: 100%; height: 100%; object-fit: cover; }

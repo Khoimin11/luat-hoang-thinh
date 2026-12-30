@@ -7,6 +7,7 @@ import { initValuePropsCarousel } from './value-props-carousel';
 import { initArticleToc } from './article-table-contents';
 import { initLanguageSwitcher } from './header/language-switcher';
 import { initHeaderSearch } from './header/header-search';
+import { initRelatedPostsSlider } from './related-posts-slider';
 
 document.querySelectorAll('.site-header').forEach(initHeaderMenu);
 document.querySelectorAll('.site-header').forEach(initHeaderSearch);
@@ -107,6 +108,9 @@ function initPage() {
   main.querySelectorAll('[data-value-props-carousel]').forEach((carousel) => {
     const cleanup = initValuePropsCarousel(carousel);
     if (cleanup) sliderCleanups.push(cleanup);
+  });
+  main.querySelectorAll('[data-related-posts-slider]').forEach((carousel) => {
+    sliderCleanups.push(initRelatedPostsSlider(carousel));
   });
   main.querySelectorAll('[data-consultation-form]').forEach(initConsultationForm);
   main.querySelectorAll('[data-article-toc]').forEach((toc) => {
