@@ -343,6 +343,8 @@
     .article-related-prev { @apply left-0 -translate-x-1/2 xl:-left-15 xl:translate-x-0; }
     .article-related-next { @apply right-0 translate-x-1/2 xl:-right-15 xl:translate-x-0; }
     .article-related-arrow img { @apply block size-full; }
+    .article-related-pagination { display: none; --swiper-pagination-color: #920025; }
+    .article-related-pagination.swiper-pagination-lock { display: none; }
     /* Thẻ blog */
     .blog-card { @apply flex min-w-0 cursor-pointer flex-col gap-3 overflow-hidden rounded-3xl p-2; border: 0; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 5%); background: #fcfcfc; }
     .blog-card-image { @apply relative overflow-hidden rounded-2xl; }
@@ -1070,6 +1072,8 @@
     .pagination-pages-mobile { display: contents; }
     .pagination-item { width: 32px; height: 32px; border-radius: 10px; }
     .article-related-arrow { display: none; }
+    .article-related-pagination { position: static; display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+    .article-related-pagination.swiper-pagination-bullets .swiper-pagination-bullet { margin: 0; }
 
     /* Thẻ lĩnh vực: mobile */
     .practice-area-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: stretch; gap: 12px; padding: 8px; border-radius: 16px; }

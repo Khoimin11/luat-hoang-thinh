@@ -128,6 +128,7 @@
         <button class="article-related-arrow article-related-next" type="button" aria-label="{{ __('ui.next_post') }}" disabled>
           <img src="{{ asset('assets/icons/button-next-slide.png') }}" alt="" width="56" height="56" loading="lazy">
         </button>
+        <div class="article-related-pagination swiper-pagination"></div>
       </div>
       @else
         <p class="mt-8">{{ __('ui.related_posts_empty') }}</p>
