@@ -1143,6 +1143,7 @@
     .menu-toggle { display: none; }
 
     .header-practice { flex-wrap: nowrap; flex-shrink: 0; width: 190px; gap: 8px; padding: 4px 8px; }
+    html[lang="en"] .header-practice { width: auto; }
     .header-practice > a { padding: 0; }
     .header-practice-toggle { width: 12px; height: 24px; padding: 0; }
     .header-knowledge { position: relative; flex-wrap: nowrap; flex-shrink: 0; gap: 8px; padding: 4px 8px; }
