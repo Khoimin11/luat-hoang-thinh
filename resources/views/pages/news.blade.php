@@ -9,6 +9,8 @@
     :title="$category?->name ?? __('ui.legal_knowledge')"
     heading-id="news-title"
     :image="asset('assets/images/hero-img-news.png')"
+    image-width="1920"
+    image-height="650"
     :breadcrumbs="$breadcrumbs"
   />
 

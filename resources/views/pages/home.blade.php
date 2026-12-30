@@ -17,7 +17,7 @@
       <div class="home-hero-track swiper-wrapper">
         @foreach ($slides as $image)
           <div class="home-hero-slide swiper-slide">
-            <img src="{{ asset($image) }}" alt="" width="1832" height="859" loading="{{ $loop->first ? 'eager' : 'lazy' }}" @if ($loop->first) fetchpriority="high" @endif>
+            <img src="{{ asset($image) }}" alt="" width="1920" height="900" loading="{{ $loop->first ? 'eager' : 'lazy' }}" @if ($loop->first) fetchpriority="high" @endif>
           </div>
         @endforeach
       </div>
@@ -49,7 +49,7 @@
         ['value-props-3.png', __('ui.home_value_alt_3')],
       ] as [$image, $description])
         <div class="swiper-slide">
-          <img src="{{ asset('assets/images/'.$image) }}" alt="{{ $description }}" width="1448" height="1086" loading="lazy">
+          <img src="{{ asset('assets/images/'.$image) }}" alt="{{ $description }}" width="416" height="300" loading="lazy">
         </div>
       @endforeach
       </div>
@@ -133,11 +133,11 @@
         <button class="article-related-arrow article-related-next" type="button" aria-label="{{ __('ui.next_post') }}" disabled>
           <img src="{{ asset('assets/icons/button-next-slide.png') }}" alt="" width="56" height="56" loading="lazy">
         </button>
+        <div class="article-related-pagination swiper-pagination"></div>
       </div>
       @else
         <p class="mt-8">{{ __('ui.no_posts') }}</p>
       @endif
-      <x-buttons.view-more-button class="cards-view-more" :href="localized_route('news')" />
     </div>
   </section>
 @endsection

@@ -10,6 +10,8 @@
     :title="__('ui.contact')"
     heading-id="contact-title"
     :image="asset('assets/images/hero-img-contact.png')"
+    image-width="1920"
+    image-height="650"
     :breadcrumbs="[
       ['label' => __('ui.home'), 'url' => localized_route('home')],
       ['label' => __('ui.contact')],

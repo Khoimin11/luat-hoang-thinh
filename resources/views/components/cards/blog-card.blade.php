@@ -13,7 +13,7 @@
 <article {{ $attributes->class(['blog-card']) }}>
 @endif
   <div class="blog-card-image">
-    <img src="{{ $image }}" alt="{{ $imageAlt }}" width="292" height="200" loading="lazy">
+    <img src="{{ $image }}" alt="{{ $imageAlt }}" width="292" height="360" loading="lazy">
   </div>
   <div class="blog-card-body">
     <h3>{{ $title }}</h3>

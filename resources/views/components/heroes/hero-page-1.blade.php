@@ -1,6 +1,8 @@
 @props([
   'title',
   'image' => asset('assets/images/hero-default.jpg'),
+  'imageWidth' => null,
+  'imageHeight' => null,
   'breadcrumbs' => null,
   'headingId' => 'hero-page-1-title',
 ])
@@ -12,8 +14,12 @@
   ];
 @endphp
 
+@push('preloads')
+  <link rel="preload" as="image" href="{{ $image }}" fetchpriority="high">
+@endpush
+
 <section {{ $attributes->class(['hero-page-1']) }} aria-labelledby="{{ $headingId }}">
-  <img class="hero-page-1-image" src="{{ $image }}" alt="" fetchpriority="high">
+  <img class="hero-page-1-image" src="{{ $image }}" alt="" @if ($imageWidth) width="{{ $imageWidth }}" @endif @if ($imageHeight) height="{{ $imageHeight }}" @endif loading="eager" decoding="sync" fetchpriority="high">
   <div class="hero-page-1-caption">
     @if (count($breadcrumbs))
       <nav class="hero-page-1-breadcrumb" aria-label="{{ __('ui.breadcrumb') }}">

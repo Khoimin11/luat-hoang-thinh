@@ -8,6 +8,8 @@
     :title="$area->hero_title ?: $area->name"
     heading-id="practice-area-title"
     :image="asset($area->hero_image ?: 'assets/images/hero-img-practice-area-detail.png')"
+    image-width="1920"
+    image-height="650"
     :breadcrumbs="[
       ['label' => __('ui.home'), 'url' => localized_route('home')],
       ['label' => __('ui.practice_areas'), 'url' => localized_route('practice-areas')],

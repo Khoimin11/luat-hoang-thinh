@@ -8,6 +8,8 @@
     :title="__('ui.about')"
     heading-id="about-title"
     :image="asset($about->hero_image)"
+    image-width="1920"
+    image-height="650"
   />
 
   <section class="about-intro-section" aria-labelledby="intro-title">
@@ -22,9 +24,9 @@
           @endforeach
         </div>
         <div class="about-gallery">
-          <img src="{{ asset('assets/images/about-client-meeting.png') }}" alt="{{ __('ui.about_gallery_alt_1') }}" loading="lazy" width="1280" height="720">
-          <img src="{{ asset('assets/images/about-lawyer-at-desk.png') }}" alt="{{ __('ui.about_gallery_alt_2') }}" loading="lazy" width="1280" height="720">
-          <img src="{{ asset('assets/images/about-office-consultation.png') }}" alt="{{ __('ui.about_gallery_alt_3') }}" loading="lazy" width="1536" height="1024">
+          <img src="{{ asset('assets/images/about-client-meeting.png') }}" alt="{{ __('ui.about_gallery_alt_1') }}" loading="lazy" width="230" height="148">
+          <img src="{{ asset('assets/images/about-lawyer-at-desk.png') }}" alt="{{ __('ui.about_gallery_alt_2') }}" loading="lazy" width="230" height="148">
+          <img src="{{ asset('assets/images/about-office-consultation.png') }}" alt="{{ __('ui.about_gallery_alt_3') }}" loading="lazy" width="230" height="148">
         </div>
       </div>
       <figure class="about-director">
@@ -108,7 +110,7 @@
         @endforeach
       </div>
     </div>
-    <div class="about-commitment-image"><img src="{{ asset('assets/images/about-commitment-team.png') }}" alt="{{ __('ui.legal_team_alt') }}" loading="lazy" width="1122" height="1402"></div>
+    <div class="about-commitment-image"><img src="{{ asset('assets/images/about-commitment-team.png') }}" alt="{{ __('ui.legal_team_alt') }}" loading="lazy" width="402" height="530"></div>
   </section>
 
   {{-- <section id="doi-ngu" class="about-team about-section" aria-labelledby="team-title">
