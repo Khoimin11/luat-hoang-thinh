@@ -641,7 +641,6 @@
     .header-logo-symbol { width: 48px; height: 48px; object-fit: contain; }
     .header-logo-wordmark { width: 160px; height: auto; object-fit: contain; }
     .header-navigation { @apply order-3 hidden w-full flex-col gap-1 border-t border-brand-stroke pt-4 mt-4; }
-    .header-navigation.is-open { @apply flex; }
     .header-link { @apply rounded-sm px-2 py-2.5 font-sans text-base leading-6 font-medium text-brand-black; }
     a.header-link:hover { @apply text-brand-red; }
     .header-link-dropdown { display: inline-flex; align-items: center; gap: 8px; }
@@ -725,16 +724,19 @@
     .menu-toggle { @apply flex size-12 shrink-0 items-center justify-center rounded-full border-0 bg-[#fcfcfc] p-3; color: #002123; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 10%); cursor: pointer; }
     .menu-toggle .menu-icon-open rect { x: 3px; width: 18px; }
     .menu-toggle[aria-expanded='true'] .menu-icon-open rect { x: 2px; width: 20px; }
-    .header-menu-backdrop[hidden] { display: none; }
+    [x-cloak] { display: none !important; }
 
     /* Menu mobile */
     @media (max-width: 1535px) {
         html.has-mobile-menu { overflow: hidden; }
         .header-navigation {
-            position: absolute;
-            inset-inline: 0;
+            display: flex;
+            position: fixed;
+            right: 0;
             top: var(--header-height, calc(100% + 1px));
             z-index: 10;
+            width: min(300px, 80vw);
+            height: var(--menu-max-height, calc(100dvh - var(--header-height, 81px)));
             margin: 0;
             gap: 4px;
             padding: 8px 16px max(16px, env(safe-area-inset-bottom));
@@ -746,7 +748,14 @@
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
             background: white;
-            box-shadow: 0 12px 24px rgb(0 0 0 / 10%);
+            box-shadow: -8px 12px 24px rgb(0 0 0 / 10%);
+            transform: translateX(100%);
+            visibility: hidden;
+            transition: transform 250ms ease, visibility 250ms;
+        }
+        .header-navigation.is-open { transform: translateX(0); visibility: visible; }
+        @media (prefers-reduced-motion: reduce) {
+            .header-navigation { transition: none; }
         }
         .header-navigation::-webkit-scrollbar { display: none; }
         .header-navigation > * { flex-shrink: 0; }
@@ -765,7 +774,7 @@
         .header-practice-item::before, .header-knowledge-item::before { display: none; }
         .header-practice-item:is(:hover, :focus-visible, :active),
         .header-knowledge-item:is(:hover, :focus-visible, :active) { padding-left: 10px; color: #920025; background: #fdf1eb; }
-        .header-menu-backdrop { position: fixed; inset: var(--header-height, 81px) 0 0; z-index: 0; background: rgb(7 23 45 / 35%); }
+        .header-menu-backdrop { position: fixed; inset: var(--header-height, 81px) 0 auto; height: var(--menu-max-height, calc(100dvh - var(--header-height, 81px))); z-index: 0; background: rgb(7 23 45 / 35%); }
     }
 
     /* Footer */

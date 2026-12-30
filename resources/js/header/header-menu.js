@@ -1,6 +1,16 @@
 import { dismissOnOutsideClick } from './outside-dismiss';
 
-export function initHeaderMenu(header) {
+export function headerMenu() {
+  return {
+    menuOpen: false,
+    isDesktop: window.matchMedia('(min-width: 1536px)').matches,
+    init() {
+      initHeaderMenu(this.$el, this);
+    },
+  };
+}
+
+function initHeaderMenu(header, menu) {
   const navigation = header.querySelector('.header-navigation');
   const menuToggle = header.querySelector('[data-menu-toggle]');
   const dropdowns = [...header.querySelectorAll('[data-practice-dropdown], [data-header-dropdown]')].map((element) => ({
@@ -10,7 +20,6 @@ export function initHeaderMenu(header) {
     closeTimer: null,
     openedByHover: false,
   }));
-  const backdrop = header.querySelector('[data-menu-backdrop]');
   const desktop = window.matchMedia('(min-width: 1536px)');
   const hover = window.matchMedia('(hover: hover)');
   const mobile = window.matchMedia('(max-width: 767px)');
@@ -26,7 +35,7 @@ export function initHeaderMenu(header) {
   const updateHeaderVisibility = () => {
     scrollFrame = 0;
     const position = Math.max(0, window.scrollY);
-    if (!mobile.matches || navigation.classList.contains('is-open') || header.querySelector('.header-search-form.is-open') || header.querySelector(':focus-visible')
+    if (!mobile.matches || menu.menuOpen || header.querySelector('.header-search-form.is-open') || header.querySelector(':focus-visible')
       || position <= 0) {
       showHeader();
       return;
@@ -76,10 +85,7 @@ export function initHeaderMenu(header) {
       showHeader();
       updateHeaderHeight();
     }
-    navigation.classList.toggle('is-open', open);
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? menuToggle.dataset.closeLabel : menuToggle.dataset.openLabel);
-    backdrop.hidden = !open;
+    menu.menuOpen = open;
     document.documentElement.classList.toggle('has-mobile-menu', open);
     if (open) navigation.scrollTop = 0;
     if (!open) {
@@ -87,13 +93,13 @@ export function initHeaderMenu(header) {
       navigation.scrollTop = 0;
     }
   };
+  menu.setNavigation = setNavigation;
 
   header.addEventListener('header:panel-open', (event) => {
     if (event.detail !== 'menu') setNavigation(false);
   });
-  backdrop.addEventListener('click', () => setNavigation(false));
   dismissOnOutsideClick({
-    isOpen: () => !desktop.matches && navigation.classList.contains('is-open'),
+    isOpen: () => menu.menuOpen,
     contains: (target) => navigation.contains(target) || menuToggle.contains(target)
       || Boolean(target.closest('[data-search-toggle], .language-trigger, .language-option')),
     close: () => {
@@ -147,9 +153,6 @@ export function initHeaderMenu(header) {
       panel.querySelector('a')?.focus();
     });
   });
-  menuToggle.addEventListener('click', () => {
-    setNavigation(menuToggle.getAttribute('aria-expanded') !== 'true');
-  });
   navigation.addEventListener('click', (event) => {
     const link = event.target.closest('a[href]');
     if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
@@ -178,10 +181,13 @@ export function initHeaderMenu(header) {
     if (openDropdown) {
       setDropdown(openDropdown, false);
       openDropdown.trigger.focus();
-    } else if (navigation.classList.contains('is-open')) {
+    } else if (menu.menuOpen) {
       setNavigation(false);
       menuToggle.focus();
     }
   });
-  desktop.addEventListener('change', () => setNavigation(false));
+  desktop.addEventListener('change', () => {
+    menu.isDesktop = desktop.matches;
+    setNavigation(false);
+  });
 }

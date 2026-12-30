@@ -1,7 +1,8 @@
 import '@hotwired/turbo';
+import Alpine from 'alpinejs';
 import { validateLienHe } from './lienhe-validation';
 import { initTeamSlider } from './team-slider';
-import { initHeaderMenu } from './header/header-menu';
+import { headerMenu } from './header/header-menu';
 import { initHomeSlider } from './home-slider';
 import { initValuePropsCarousel } from './value-props-carousel';
 import { initArticleToc } from './article-table-contents';
@@ -9,7 +10,8 @@ import { initLanguageSwitcher } from './header/language-switcher';
 import { initHeaderSearch } from './header/header-search';
 import { initRelatedPostsSlider } from './related-posts-slider';
 
-document.querySelectorAll('.site-header').forEach(initHeaderMenu);
+Alpine.data('headerMenu', headerMenu);
+Alpine.start();
 document.querySelectorAll('.site-header').forEach(initHeaderSearch);
 document.querySelectorAll('[data-language-switcher]').forEach(initLanguageSwitcher);
 

@@ -1,11 +1,11 @@
-<header id="site-header" class="site-header" data-turbo-permanent>
+<header id="site-header" class="site-header" data-turbo-permanent x-data="headerMenu">
     <div class="header-container">
         <a class="site-brand header-brand" href="{{ localized_route('home') }}" aria-label="{{ __('ui.brand_home') }}">
             <img class="header-logo-symbol" src="{{ asset('assets/images/logo-symbol.png') }}" width="64" height="64" alt="">
             <img class="header-logo-wordmark" src="{{ asset('assets/images/logo-wordmark.png') }}" width="260" height="38" alt="Hoàng Thịnh Luật — Law toward perfection">
         </a>
         <div class="header-right">
-            <nav id="main-navigation" class="header-navigation" aria-label="{{ __('ui.main_navigation') }}">
+            <nav id="main-navigation" class="header-navigation" aria-label="{{ __('ui.main_navigation') }}" :class="{ 'is-open': menuOpen }" :inert="!isDesktop && !menuOpen">
                 <a class="header-link {{ request()->routeIs('home', 'en.home') ? 'is-active' : '' }}" href="{{ localized_route('home') }}" @if(request()->routeIs('home', 'en.home')) aria-current="page" @endif>{{ __('ui.home') }}</a>
                 <a class="header-link {{ request()->routeIs('about', 'en.about') ? 'is-active' : '' }}" href="{{ localized_route('about') }}" @if(request()->routeIs('about', 'en.about')) aria-current="page" @endif>{{ __('ui.about') }}</a>
                 <div class="header-practice" data-practice-dropdown>
@@ -48,13 +48,13 @@
                     @endforeach
                     </div>
                 </div>
-                <button class="menu-toggle" type="button" data-menu-toggle aria-controls="main-navigation" aria-expanded="false" aria-label="{{ __('ui.open_menu') }}" data-open-label="{{ __('ui.open_menu') }}" data-close-label="{{ __('ui.close_menu') }}">
+                <button class="menu-toggle" type="button" data-menu-toggle aria-controls="main-navigation" aria-expanded="false" :aria-expanded="menuOpen" aria-label="{{ __('ui.open_menu') }}" :aria-label="menuOpen ? $el.dataset.closeLabel : $el.dataset.openLabel" data-open-label="{{ __('ui.open_menu') }}" data-close-label="{{ __('ui.close_menu') }}" @click="setNavigation(!menuOpen)">
                     <svg class="menu-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="2" rx="1"/><rect x="3" y="11" width="18" height="2" rx="1"/><rect x="3" y="17" width="18" height="2" rx="1"/></svg>
                 </button>
             </div>
         </div>
     </div>
-    <div class="header-menu-backdrop" data-menu-backdrop aria-hidden="true" hidden></div>
+    <div class="header-menu-backdrop" aria-hidden="true" x-cloak x-show="menuOpen" x-transition.opacity.duration.250ms @click="setNavigation(false)"></div>
     <form id="header-search-form" class="header-search-form" action="{{ localized_route('search') }}" method="get" role="search" data-turbo="false" inert>
         <label class="sr-only" for="header-search-input">{{ __('ui.search') }}</label>
         <input id="header-search-input" type="search" name="q" placeholder="{{ __('ui.search') }}..." autocomplete="off">
