@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactReply;
 use App\Models\Consultation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class ConsultationController extends Controller
 {
@@ -32,6 +34,8 @@ class ConsultationController extends Controller
         ]);
 
         $consultation = Consultation::create($validated);
+
+        Mail::to($consultation->email)->queue(new ContactReply($consultation));
 
         return response()->json([
             'message' => 'Gửi lời nhắn thành công.',
